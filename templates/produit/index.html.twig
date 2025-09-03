@@ -1,0 +1,60 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des Produits{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-header bg-dark text-white text-center rounded-top-4">
+            <h3 class="mb-0">📦 Liste des Produits</h3>
+        </div>
+        <div class="card-body">
+            <div class="mb-3 text-end">
+                <a href="{{ path('app_produit_new') }}" class="btn btn-success">
+                    ➕ Ajouter un produit
+                </a>
+            </div>
+
+            <table class="table table-bordered table-hover table-striped align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Id</th>
+                        <th>Nom</th>
+                        <th>Prix (€)</th>
+                        <th>Description</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for produit in produits %}
+                    <tr>
+                        <td>{{ produit.id }}</td>
+                        <td>{{ produit.nom }}</td>
+                        <td>
+                            <span class="badge bg-primary fs-6 px-3 py-2">
+                                {{ produit.prix|number_format(2, ',', ' ') }} €
+                            </span>
+                        </td>
+                        <td>{{ produit.description }}</td>
+                        <td class="text-center">
+                            <a href="{{ path('app_produit_show', {'id': produit.id}) }}" class="btn btn-sm btn-info text-white me-1">
+                                👁 Voir
+                            </a>
+                            <a href="{{ path('app_produit_edit', {'id': produit.id}) }}" class="btn btn-sm btn-warning">
+                                ✏ Modifier
+                            </a>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center text-muted">
+                            ⚠ Aucun produit trouvé
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
